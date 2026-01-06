@@ -1,0 +1,86 @@
+// components/ThemeToggle.tsx
+import { Moon, Sun } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
+import { DURATIONS, EASINGS } from "@/lib/animation-utils";
+import { useTheme } from "@/context/ThemeContext"; // Import the useTheme hook
+
+export default function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme(); // Use the context
+  const [isAnimating, setIsAnimating] = useState(false);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    // Run initial animation only once per session
+    if (!hasAnimatedRef.current) {
+      setIsAnimating(true);
+      setTimeout(() => {
+        setIsAnimating(false);
+        hasAnimatedRef.current = true;
+      }, DURATIONS.normal);
+    }
+  }, []);
+
+  const handleToggle = () => {
+    // Only animate when user explicitly toggles
+    setIsAnimating(true);
+    toggleTheme(); // Use the context toggle function
+    
+    // Reset animation state after animation completes
+    setTimeout(() => {
+      setIsAnimating(false);
+    }, DURATIONS.normal);
+  };
+
+  return (
+    <Button 
+      variant="outline" 
+      size="icon" 
+      onClick={handleToggle} 
+      disabled={isAnimating}
+      className="overflow-hidden"
+    >
+      <AnimatePresence mode="wait">
+        {theme === "light" ? (
+          <motion.div
+            key="moon"
+            initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
+            animate={{ opacity: 1, rotate: 360, scale: 1 }}
+            exit={{ opacity: 0, rotate: -360, scale: 0.8 }}
+            whileHover={{ rotate: 360, scale: 1.1 }}
+            transition={{
+              duration: 0.3,
+              ease: "easeInOut",
+              type: "tween",
+              stiffness: 100,
+              damping: 20,
+            }}
+            className="flex items-center justify-center"
+          >
+            <Moon className="h-[1.2rem] w-[1.2rem]" />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="sun"
+            initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
+            animate={{ opacity: 1, rotate: 360, scale: 1 }}
+            exit={{ opacity: 0, rotate: -360, scale: 0.8 }}
+            whileHover={{ rotate: 360, scale: 1.1 }}
+            transition={{
+              duration: 0.3,
+              ease: "easeInOut",
+              type: "tween",
+              stiffness: 100,
+              damping: 20,
+            }}
+            className="flex items-center justify-center"
+          >
+            <Sun className="h-[1.2rem] w-[1.2rem]" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  );
+}

@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap'); /* Placeholder for Proxima Nova - needs actual license */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Updated Gold and Brown Theme - Light Mode */
+    --background: 36 33% 97%;
+    --foreground: 20 14% 21%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 21%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 21%;
+
+    --primary: 43 100% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 20 14% 21%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 43 30% 90%;
+    --muted-foreground: 43 10% 40%;
+
+    --accent: 43 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 5% 85%;
+    --input: 20 5% 85%;
+    --ring: 43 100% 33%;
+
+    --radius: 0.75rem;
+
+    /* Updated Theme Colors */
+    --gold: 43 100% 33%;
+    --gold-light: 48 100% 52%;
+    --gold-dark: 43 100% 24%;
+    
+    /* Brown variants */
+    --brown: 20 14% 21%;
+    --brown-light: 20 14% 35%;
+    --brown-dark: 20 14% 8%;
+  }
+
+  .dark {
+    /* Updated Gold and Brown Theme - Dark Mode */
+    --background: 20 14% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 20 14% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 20 14% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 43 100% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 20 14% 30%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 20 14% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 43 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 14% 25%;
+    --input: 20 14% 25%;
+    --ring: 43 100% 33%;
+  }
+
+  /* Global Scrollbar Styling */
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+    
+    /* Firefox scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--gold)) hsl(var(--muted));
+  }
+
+  /* WebKit browsers scrollbar (Chrome, Safari, Edge) */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--gold));
+    border-radius: 4px;
+    border: 1px solid hsl(var(--muted));
+    transition: background-color 0.2s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--gold-dark));
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: hsl(var(--muted));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+    overflow-x: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-proxima;
+  }
+
+  .logo-font {
+    font-family: 'Null Free', sans-serif;
+  }
+
+  .music-note-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 10.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM10.5 20a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM30 20a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM20 30a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' fill='rgba(166, 124, 0, 0.05)' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+  
+  /* Enhanced mobile responsive layout improvements */
+  @media (max-width: 640px) {
+    h1 {
+      @apply text-2xl;
+    }
+    
+    h2 {
+      @apply text-xl;
+    }
+    
+    .container {
+      @apply px-3;
+    }
+
+    /* Prevent horizontal scroll on mobile */
+    body {
+      overflow-x: hidden;
+      width: 100vw;
+    }
+
+    /* Fix image overflow on mobile */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Responsive grid improvements */
+    .grid {
+      width: 100%;
+    }
+  }
+
+  /* Enhanced responsive image handling */
+  .responsive-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .responsive-image-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* Dynamic spacing using clamp for responsive layouts */
+  .responsive-padding {
+    padding: clamp(1rem, 5vw, 2rem);
+  }
+  
+  .responsive-width {
+    width: clamp(280px, 90vw, 1200px);
+  }
+  
+  .responsive-gap {
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  /* Mobile-first image sizing */
+  .featured-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .featured-image {
+      max-width: 280px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .featured-image {
+      max-width: 240px;
+    }
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    @apply bg-gradient-to-br from-gold-light via-gold to-gold-dark;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .music-card {
+    @apply rounded-lg overflow-hidden bg-card shadow-md card-hover;
+  }
+  
+  .gold-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-light via-gold to-gold-dark;
+  }
+  
+  /* Updated custom scrollbar class for specific elements */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--gold));
+    border-radius: 8px;
+    border: 1px solid hsl(var(--muted));
+    transition: background-color 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--gold-dark));
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--gold)) hsl(var(--muted));
+  }
+  
+  /* Added styles for logo and links */
+  .brand-logo {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  .social-link {
+    @apply p-2 rounded-full transition-all hover:bg-gold/10;
+  }
+  
+  /* Improved responsive layouts */
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  /* Improved card layout for mobile */
+  .mobile-card {
+    @apply p-3 sm:p-4;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  /* Flexible content width */
+  .content-width {
+    width: min(100%, 1200px);
+    max-width: 100vw;
+  }
+  
+  /* Dynamic spacing with responsive units */
+  .vertical-rhythm {
+    @apply space-y-4 sm:space-y-6;
+  }
+  
+  /* Header with responsive font size */
+  .responsive-heading {
+    @apply text-xl sm:text-2xl md:text-3xl font-bold;
+  }
+  
+  /* Button with proper touch target size */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Remove hover effects on mobile */
+  @media (hover: hover) {
+    .hover-effect {
+      @apply transition-all hover:scale-105;
+    }
+  }
+
+  /* Enhanced mobile responsiveness */
+  .mobile-safe {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Responsive text sizing */
+  .responsive-text {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    line-height: 1.5;
+  }
+
+  /* Mobile-optimized containers */
+  .mobile-container {
+    width: 100%;
+    max-width: 100vw;
+    padding-left: clamp(0.75rem, 4vw, 2rem);
+    padding-right: clamp(0.75rem, 4vw, 2rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Prevent layout shifts on mobile */
+  .stable-layout {
+    min-height: 0;
+    contain: layout;
+  }
+}
+
+/* Logo scale animation */
+.scale-animation {
+  animation: scaleUp 0.4s ease;
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Glimmer effect */
+.glimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.glimmer-effect::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  animation: glimmer 3s infinite;
+  opacity: 0;
+}
+
+@keyframes glimmer {
+  0% { 
+    opacity: 0;
+    left: -100%;
+  }
+  20% { 
+    opacity: 0.5;
+  }
+  40% { 
+    opacity: 0;
+    left: 200%;
+  }
+  100% { 
+    opacity: 0;
+    left: 200%;
+  }
+}

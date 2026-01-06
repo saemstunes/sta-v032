@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Saem\'s Tunes</string>
+    <string name="title_activity_main">Saem\'s Tunes</string>
+    <string name="package_name">com.saemstunes.app</string>
+    <string name="custom_url_scheme">com.saemstunes.app</string>
+</resources>
